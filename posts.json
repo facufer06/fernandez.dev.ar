@@ -1,0 +1,23 @@
+[
+  {
+    "id": "bienvenida",
+    "title": "Arrancó fernandez.dev.ar",
+    "date": "2026-12-01T20:30",
+    "tags": ["novedades"],
+    "body": "¡Bienvenidos! Este es mi rincón en internet, armado con onda de escritorio del 2000 porque la nostalgia pega fuerte.\n\nAcá voy a ir subiendo lo que voy haciendo y aprendiendo:\n\n- Proyectos de **impresión 3D** y diseño\n- Automatización y tecnología\n- Electricidad domiciliaria e industrial\n- Videojuegos, obvio\n\nSi querés estar al tanto de lo que pasa en el mundo tech, abrí **Noticias Tech** desde el escritorio: junta varios sitios en un solo lugar y te avisa cuando hay algo nuevo."
+  },
+  {
+    "id": "primera-impresion-3d",
+    "title": "Mi primera impresión 3D que no terminó en espagueti",
+    "date": "2026-11-24T18:10",
+    "tags": ["impresión 3d"],
+    "body": "Los primeros intentos fueron un desastre: filamento por todos lados y piezas que se despegaban a la mitad. Después de varias pruebas, esto es lo que me cambió el juego.\n\n## La primera capa es el 80 % del laburo\n\n- Nivelá la cama **en caliente**, que con la temperatura cambia todo.\n- Limpiá la superficie con alcohol isopropílico: la grasa de los dedos arruina la adherencia.\n- Imprimí la primera capa lento y un poco más aplastada.\n\n## Temperaturas de arranque para PLA\n\nYo arranqué con boquilla en `200-210 °C` y cama en `60 °C`, pero cada filamento es un mundo. Lo mejor es imprimir una **torre de temperatura** y elegir con los ojos.\n\nPróximo paso: diseñar mis propias piezas en vez de bajar todo hecho."
+  },
+  {
+    "id": "antes-de-tocar-un-tablero",
+    "title": "Antes de tocar un tablero: cinco cosas que no se negocian",
+    "date": "2026-11-15T09:45",
+    "tags": ["electricidad", "seguridad"],
+    "body": "Laburando con electricidad aprendés rápido que la confianza es el peor enemigo. Estas son las reglas que sigo siempre, sea una casa o una planta industrial.\n\n- **Cortá y verificá**: bajar la térmica no alcanza, medí ausencia de tensión con un instrumento que sepas que anda.\n- **Disyuntor diferencial sí o sí**: es lo que te salva la vida ante una fuga a tierra.\n- **Puesta a tierra en serio**: una jabalina bien hecha y medida, no un cable al caño de agua.\n- **Cable acorde a la protección**: la térmica protege al cable, así que tienen que ir de la mano.\n- **Si no sabés, llamá a un matriculado**: no es orgullo, es seguridad.\n\nEn próximos posts voy a ir contando casos reales de tableros y automatismos."
+  }
+]

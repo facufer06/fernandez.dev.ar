@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>fernandez.dev.ar</title>
+<meta name="description" content="Facundo — técnico electromecánico, gamer y maker 3D. Blog, proyectos y noticias tech con onda retro.">
+<meta name="theme-color" content="#3A6EA5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='3' width='24' height='18' fill='%23D4D0C8' stroke='%23000'/%3E%3Crect x='7' y='6' width='18' height='12' fill='%230A6E8E'/%3E%3Crect x='6' y='23' width='20' height='6' fill='%23D4D0C8' stroke='%23000'/%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   fernandez.dev.ar — estética clásica estilo Win2K
+   ========================================================= */
+:root{
+  --face:#D4D0C8; --hi:#FFFFFF; --lt:#D4D0C8; --sh:#808080; --dk:#404040;
+  --sel:#0A246A; --desk:#3A6EA5;
+  --font:Tahoma,"MS Sans Serif","Microsoft Sans Serif",Geneva,Verdana,sans-serif;
+  --tb-h:30px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font:11px/1.35 var(--font);color:#000;background:var(--desk);-webkit-font-smoothing:none;font-smooth:never;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+a{color:#0000EE}
+a:visited{color:#551A8B}
+
+/* ---------- Biseles ---------- */
+.out,.win,.btn,.tbtn,#startmenu,.tabpanel{box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--lt),inset -2px -2px var(--sh),inset 2px 2px var(--hi)}
+.in,.field,input,textarea,select,.lv,.reader{box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi),inset 2px 2px var(--dk),inset -2px -2px var(--lt)}
+
+/* ---------- Controles ---------- */
+.btn{background:var(--face);border:0;padding:4px 12px;min-width:75px;min-height:23px;cursor:default}
+.btn:active:not(:disabled),.btn.on{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi),inset 2px 2px var(--sh),inset -2px -2px var(--lt);padding:5px 11px 3px 13px}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.btn:disabled,.tb:disabled{color:var(--sh);text-shadow:1px 1px var(--hi)}
+.tb:disabled .ic{opacity:.45;filter:grayscale(1)}
+input,textarea,select{font:inherit;background:#fff;border:0;border-radius:0;padding:4px 5px;outline:none;color:#000;user-select:text}
+textarea{resize:none}
+.ic{display:inline-flex;flex:none}
+.ic svg{width:100%;height:100%;shape-rendering:crispEdges}
+
+/* ---------- Escritorio ---------- */
+#desk{position:fixed;inset:0 0 var(--tb-h) 0;overflow:hidden}
+#icons{position:absolute;top:8px;left:6px;bottom:8px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,78px);grid-auto-columns:78px;gap:2px}
+.dicon{width:78px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:3px 2px;background:none;border:0;color:#fff;text-align:center;cursor:default}
+.dicon .ic{width:32px;height:32px}
+.dicon span{padding:0 2px;text-shadow:1px 1px #000}
+.dicon:focus{outline:none}
+.dicon.sel span{background:var(--sel);text-shadow:none;outline:1px dotted #fff}
+.dicon.sel .ic{filter:brightness(.55) sepia(1) hue-rotate(185deg) saturate(5)}
+#wallmark{position:absolute;right:16px;bottom:12px;color:rgba(255,255,255,.55);text-align:right;font-size:11px;pointer-events:none}
+#wallmark b{display:block;font-size:22px;letter-spacing:1px;color:rgba(255,255,255,.35)}
+
+/* ---------- Ventanas ---------- */
+.win{position:absolute;display:flex;flex-direction:column;background:var(--face);padding:4px;min-width:240px}
+.win.min{display:none}
+.title{height:18px;flex:none;display:flex;align-items:center;gap:3px;padding:0 2px 0 3px;background:linear-gradient(90deg,#0A246A,#A6CAF0);color:#fff;font-weight:bold;touch-action:none}
+.win:not(.active) .title{background:linear-gradient(90deg,#808080,#C0C0C0);color:#D4D0C8}
+.title .ic{width:16px;height:16px}
+.title .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{width:16px;height:14px;padding:0;border:0;background:var(--face);display:grid;place-items:center;flex:none;cursor:default}
+.tbtn:active{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi),inset 2px 2px var(--sh),inset -2px -2px var(--lt)}
+.tbtn:active svg{transform:translate(1px,1px)}
+.tbtn.x{margin-left:2px}
+.wbody{flex:1;display:flex;flex-direction:column;min-height:0;padding-top:2px}
+.col{flex:1;display:flex;flex-direction:column;min-height:0}
+.status{display:flex;gap:2px;margin-top:2px;flex:none}
+.status>div{padding:2px 5px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi)}
+.status>div:first-child{flex:1}
+.grip{position:absolute;right:3px;bottom:3px;width:13px;height:13px;cursor:nwse-resize;touch-action:none;
+  background:linear-gradient(135deg,transparent 0 55%,var(--hi) 55% 60%,var(--sh) 60% 68%,transparent 68% 72%,var(--hi) 72% 77%,var(--sh) 77% 85%,transparent 85%)}
+.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important}
+.win.max .grip{display:none}
+.win.dlg .wbody{padding:2px 4px 4px}
+
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:1px;padding:2px 2px 3px;margin-bottom:3px;border-bottom:1px solid var(--sh);box-shadow:0 1px var(--hi);flex:none}
+.tb{background:none;border:0;padding:3px 6px;display:inline-flex;align-items:center;gap:4px;cursor:default;min-height:24px}
+.tb .ic{width:16px;height:16px}
+.tb:hover:not(:disabled){box-shadow:inset -1px -1px var(--sh),inset 1px 1px var(--hi)}
+.tb:active:not(:disabled){box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi)}
+.tb:focus-visible{outline:1px dotted #000}
+.sep{width:2px;align-self:stretch;margin:2px 4px;box-shadow:inset 1px 0 var(--sh),inset -1px 0 var(--hi)}
+
+/* listas */
+.field{background:#fff;overflow:auto;padding:2px}
+.field:focus{outline:none}
+.empty{padding:10px;color:var(--sh)}
+.pli{padding:4px 6px;border-bottom:1px dotted #C8C8C8;cursor:default}
+.pli b{display:block;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pli small{color:#555;font-size:10px}
+.pli.sel{background:var(--sel);color:#fff}
+.pli.sel small{color:#C8D4FF}
+
+/* lector */
+.reader{background:#fff;overflow:auto;padding:12px 16px;user-select:text;font-size:12px;line-height:1.5}
+.reader h2{font-size:17px;margin:0 0 2px;font-family:Georgia,"Times New Roman",serif}
+.reader h3{font-size:13px;margin:14px 0 6px}
+.reader .meta{color:#555;font-size:11px;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--face)}
+.reader p{margin:0 0 10px}
+.reader ul{margin:0 0 10px;padding-left:20px}
+.reader code{font-family:"Lucida Console","Courier New",monospace;background:#F0F0F0;padding:0 2px}
+.reader .ph{color:var(--sh);text-align:center;margin-top:40px}
+.note{background:#FFFFE1;border:1px solid #000;padding:5px 8px;margin-bottom:10px;font-size:11px}
+.tag{display:inline-block;background:var(--face);padding:0 5px;margin-right:3px;font-size:10px;box-shadow:inset -1px -1px var(--sh),inset 1px 1px var(--hi)}
+
+/* blog */
+.blog{flex:1;display:grid;grid-template-columns:minmax(170px,230px) 1fr;gap:3px;min-height:0}
+
+/* noticias */
+.ox{flex:1;display:grid;grid-template-columns:170px 1fr;gap:3px;min-height:0}
+.ox-right{display:grid;grid-template-rows:minmax(90px,48%) 1fr;gap:3px;min-height:0}
+.src{list-style:none;margin:0}
+.src li{display:flex;align-items:center;gap:5px;padding:2px 4px;white-space:nowrap;cursor:default}
+.src li .ic{width:16px;height:16px}
+.src li span{overflow:hidden;text-overflow:ellipsis}
+.src li em{font-style:normal;color:#0000C0;font-weight:bold}
+.src li.sel{background:var(--sel);color:#fff}
+.src li.sel em{color:#fff}
+.src li.err span{color:#A00}
+.src li.sel.err span{color:#FFB0B0}
+.lv{background:#fff;overflow:auto}
+.lv table{width:100%;border-collapse:collapse;table-layout:fixed}
+.lv th{position:sticky;top:0;background:var(--face);font-weight:normal;text-align:left;padding:2px 5px;box-shadow:inset -1px -1px var(--sh),inset 1px 1px var(--hi);white-space:nowrap}
+.lv td{padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.lv tr.unread td{font-weight:bold}
+.lv tr.sel td{background:var(--sel);color:#fff}
+.reader .open{margin-top:8px}
+
+/* editor */
+.ed{flex:1;display:flex;flex-direction:column;gap:4px;min-height:0}
+.ed-row{display:flex;gap:6px;align-items:center}
+.ed-row label{width:62px;flex:none}
+.ed-row input{flex:1;min-width:0}
+.ed textarea{flex:1;font:12px/1.45 "Lucida Console","Courier New",monospace;padding:6px}
+.mono{font:11px/1.4 "Lucida Console","Courier New",monospace}
+
+/* propiedades */
+.tabs{display:flex;padding:0 2px;position:relative;z-index:1;flex:none;flex-wrap:wrap}
+.tab{background:var(--face);border:0;padding:3px 9px;margin-top:2px;margin-right:-1px;cursor:default;
+  box-shadow:inset 1px 1px var(--hi),inset -1px 0 var(--dk),inset -2px 0 var(--sh)}
+.tab.on{margin-top:0;padding:4px 10px 6px;margin-bottom:-2px;margin-left:-2px;margin-right:-3px}
+.tab:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+.tabpanel{flex:1;overflow:auto;padding:12px;background:var(--face);min-height:0;user-select:text}
+fieldset{border:1px solid var(--sh);box-shadow:inset 1px 1px var(--hi),1px 1px var(--hi);padding:8px 10px;margin:0 0 10px}
+legend{padding:0 3px}
+.btnrow{display:flex;justify-content:flex-end;gap:6px;padding-top:8px;flex:none;flex-wrap:wrap}
+.btnrow.c{justify-content:center}
+.gen{display:flex;gap:18px;align-items:flex-start;margin-bottom:14px}
+.gen .ic{width:72px;height:72px}
+.gen dl{margin:0}
+.gen dt{margin-top:8px}
+.gen dt:first-child{margin-top:0}
+.gen dd{margin:2px 0 0 18px}
+.prj{display:flex;gap:10px;padding:8px 4px;border-bottom:1px solid var(--sh);box-shadow:0 1px var(--hi)}
+.prj:last-child{border:0;box-shadow:none}
+.prj .ic{width:32px;height:32px}
+.prj b{display:block;margin-bottom:2px}
+.ctc{display:flex;align-items:center;gap:8px;padding:5px 2px}
+.ctc .ic{width:24px;height:24px}
+.ctc b{width:80px;flex:none}
+.muted{color:var(--sh)}
+
+/* mi pc / carpeta */
+.addr{display:flex;align-items:center;gap:6px;padding:0 2px 3px;flex:none}
+.addr div{flex:1;background:#fff;padding:3px 5px;display:flex;align-items:center;gap:4px}
+.addr .ic{width:16px;height:16px}
+.folder{flex:1;background:#fff;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;padding:10px;overflow:auto}
+.folder .dicon{color:#000}
+.folder .dicon span{text-shadow:none}
+.folder .dicon.sel span{color:#fff;outline-color:#000}
+
+/* diálogos */
+.msg{padding:10px 8px 2px}
+.msg-row{display:flex;gap:14px;align-items:flex-start}
+.msg-row .ic{width:32px;height:32px}
+.msg p{margin:6px 0 4px;white-space:pre-line;user-select:text;flex:1}
+.form{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center;padding:8px 4px}
+.form .err{grid-column:1/-1;min-height:15px;color:#A00}
+
+/* ---------- Barra de tareas ---------- */
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:var(--tb-h);background:var(--face);box-shadow:inset 0 1px var(--lt),inset 0 2px var(--hi);display:flex;align-items:center;gap:4px;padding:3px 2px 1px;z-index:9000}
+#startbtn{display:flex;align-items:center;gap:4px;min-width:0;padding:2px 6px 2px 4px;height:23px;font-weight:bold}
+#startbtn .ic{width:18px;height:18px}
+#startbtn.on{padding:3px 5px 1px 5px}
+.tsep{width:2px;align-self:stretch;margin:1px 1px;box-shadow:inset 1px 0 var(--sh),inset -1px 0 var(--hi)}
+#tasks{flex:1;display:flex;gap:3px;min-width:0;overflow:hidden}
+.task{flex:0 1 160px;min-width:28px;height:23px;display:flex;align-items:center;gap:4px;padding:0 5px;text-align:left;min-height:0;justify-content:flex-start}
+.task span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task .ic{width:16px;height:16px}
+.task.on{font-weight:bold;background:repeating-conic-gradient(var(--hi) 0 25%,var(--face) 0 50%) 0 0/2px 2px}
+.task.on:active{padding:0 5px}
+#tray{height:23px;display:flex;align-items:center;gap:6px;padding:0 8px 0 6px;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi);flex:none}
+#tray button{background:none;border:0;padding:0;display:flex;cursor:default;position:relative}
+#tray .ic{width:16px;height:16px}
+#tray .dot{position:absolute;right:-3px;top:-3px;width:7px;height:7px;background:#E00;border:1px solid #fff;display:none}
+#tray .has .dot{display:block}
+#clock{min-width:38px;text-align:center}
+
+/* menú Inicio */
+#startmenu{position:fixed;left:2px;bottom:calc(var(--tb-h) - 2px);display:none;background:var(--face);padding:3px;z-index:9500}
+#startmenu.open{display:flex}
+.sm-side{width:24px;background:linear-gradient(0deg,#0A246A,#A6CAF0);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.sm-side span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-weight:bold;font-size:15px;letter-spacing:.5px;white-space:nowrap}
+.sm-side span i{font-style:normal;color:#D4D0C8;font-weight:normal}
+.sm-items{display:flex;flex-direction:column;min-width:200px}
+.sm-item{display:flex;align-items:center;gap:10px;padding:0 20px 0 6px;height:34px;width:100%;border:0;background:none;text-align:left;cursor:default}
+.sm-item .ic{width:24px;height:24px}
+.sm-item:hover,.sm-item:focus{background:var(--sel);color:#fff;outline:none}
+.sm-sep{height:2px;margin:3px 2px;box-shadow:inset 0 1px var(--sh),inset 0 -1px var(--hi)}
+
+/* globo de notificación */
+.balloon{position:fixed;right:10px;bottom:calc(var(--tb-h) + 14px);width:290px;max-width:calc(100vw - 20px);background:#FFFFE1;border:1px solid #000;border-radius:8px;padding:8px 26px 9px 10px;z-index:9600;cursor:pointer;animation:pop .18s ease-out}
+.balloon::after{content:"";position:absolute;right:30px;bottom:-12px;border:6px solid transparent;border-top:6px solid #000;border-right:0;border-left:12px solid transparent}
+.balloon::before{content:"";position:absolute;right:31px;bottom:-9px;border-top:5px solid #FFFFE1;border-left:10px solid transparent;z-index:1}
+.balloon h4{margin:0 0 4px;display:flex;align-items:center;gap:6px;font-size:11px}
+.balloon h4 .ic{width:16px;height:16px}
+.balloon p{margin:0}
+.balloon .bx{position:absolute;right:5px;top:5px;width:14px;height:14px;border:1px solid #808080;background:#FFFFE1;display:grid;place-items:center;padding:0;cursor:default}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* pantalla de apagado */
+#off{position:fixed;inset:0;background:#000;display:none;place-items:center;z-index:99999;color:#F7A833;font:bold 20px var(--font);text-align:center;cursor:pointer;padding:20px}
+#off small{display:block;font:11px var(--font);color:#777;margin-top:16px}
+
+.ic.smooth svg{shape-rendering:geometricPrecision}
+a.tb{color:#000;text-decoration:none}
+.back{display:none}
+.offer-price{font-size:15px;font-weight:bold;color:#0A6A0A;margin:2px 0 8px}
+
+/* instagram */
+.igrid{flex:1;overflow:auto;background:#fff;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;padding:10px;align-content:start}
+.igrid iframe{width:100%;height:560px;border:1px solid #DBDBDB;background:#fff}
+
+/* ---------- Móvil ---------- */
+body.m{--tb-h:calc(40px + env(safe-area-inset-bottom, 0px))}
+.m #taskbar{padding-bottom:calc(3px + env(safe-area-inset-bottom, 0px))}
+.m .back{display:flex;margin:-4px 0 10px;min-height:34px;align-items:center}
+.m .blog{grid-template-rows:1fr}
+.m .blog .reader,.m .blog.detail .postlist{display:none}
+.m .blog.detail .reader{display:block}
+.m .pli{padding:10px 8px}
+.m .pli b{white-space:normal;font-size:13px}
+.m .pli small{font-size:11px}
+.m .ox-right{grid-template-rows:1fr}
+.m .ox-right .reader,.m .ox.detail .src,.m .ox.detail .lv{display:none}
+.m .ox.detail{grid-template-rows:1fr}
+.m .ox.detail .ox-right .reader{display:block}
+.m .lv td{padding:9px 5px;font-size:12px}
+.m .lv td:first-child{white-space:normal}
+.m .lv col:last-child{width:76px}
+.m .ed-row{flex-wrap:wrap}
+.m .ed-row input{min-width:60%}
+.m .tabpanel{font-size:12px}
+.m .igrid{grid-template-columns:1fr;padding:6px}
+.m .win{left:0!important;top:0!important;width:100%!important;height:100%!important;padding:3px}
+.m .win.dlg{left:4%!important;top:12%!important;width:92%!important;height:auto!important}
+.m .grip,.m .tbtn.mx{display:none}
+.m .title{height:28px;font-size:13px}
+.m .tbtn{width:24px;height:22px}
+.m .tbtn svg{transform:scale(1.3)}
+.m #icons{right:6px;bottom:auto;grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));grid-template-rows:none;grid-auto-rows:86px}
+.m .dicon{width:100%}
+.m .dicon .ic{width:40px;height:40px}
+.m .dicon span{font-size:12px}
+.m #taskbar{padding:4px 2px 3px}
+.m #startbtn,.m .task,.m #tray{height:32px}
+.m .task{flex:0 1 44px;justify-content:center}
+.m .task span:not(.ic){display:none}
+.m .task .ic{width:20px;height:20px}
+.m .sm-item{height:44px;font-size:13px}
+.m .blog{grid-template-columns:1fr}
+.m .ox{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.m .src{display:flex;overflow-x:auto;overflow-y:hidden}
+.m .src li{padding:8px 10px}
+.m .c-src{display:none}
+.m .tb{min-height:32px}
+.m .tb .lbl{display:none}
+.m input,.m textarea,.m select{font-size:16px}
+.m .reader{font-size:14px;padding:12px}
+.m .gen .ic{width:48px;height:48px}
+.m #wallmark{display:none}
+.m .btn{min-height:32px}
+</style>
+</head>
+<body>
+<noscript><div style="padding:20px;color:#fff">Este sitio necesita JavaScript activado.</div></noscript>
+
+<div id="desk">
+  <div id="icons" role="list"></div>
+  <div id="wallmark"><b>fernandez.dev.ar</b>Edición 2000 · Hecho en Argentina</div>
+</div>
+
+<div id="startmenu" class="out" role="menu" aria-label="Menú Inicio">
+  <div class="sm-side"><span>fernandez<i>.dev.ar</i></span></div>
+  <div class="sm-items" id="smitems"></div>
+</div>
+
+<div id="taskbar">
+  <button id="startbtn" class="btn" aria-haspopup="menu" aria-expanded="false"></button>
+  <div class="tsep"></div>
+  <div id="tasks"></div>
+  <div id="tray">
+    <button id="traynews" title="Noticias Tech" aria-label="Abrir Noticias Tech"><span class="dot"></span></button>
+    <span id="clock" title=""></span>
+  </div>
+</div>
+
+<div id="off" role="button" tabindex="0">Ahora puede apagar el equipo de forma segura.<small>(hacé clic para volver a encenderlo)</small></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — editá esto para cambiar tus datos
+   ========================================================= */
+const CONFIG = {
+  name: 'Facundo',
+  site: 'fernandez.dev.ar',
+  role: 'Técnico electromecánico · Gamer · Maker 3D',
+  bio: 'Técnico electromecánico, gamer de toda la vida y metiéndome de lleno en el mundo del diseño y la impresión 3D. Me copa entender cómo funcionan las cosas: desde un tablero eléctrico hasta un juego o una pieza recién salida de la impresora.',
+  location: 'Argentina',
+  // Proyectos / áreas. Completá "link" si tenés algo para mostrar (o dejalo vacío).
+  projects: [
+    { name: 'Videojuegos', icon: 'pad', desc: 'Lo que estoy jugando, configuraciones, hardware y opiniones.', link: '' },
+    { name: 'Tecnología y automatización', icon: 'gear', desc: 'Proyectos de automatización, domótica y control.', link: '' },
+    { name: 'Impresión 3D y diseño', icon: 'cube', desc: 'Piezas diseñadas e impresas, pruebas, errores y aprendizajes.', link: '' },
+    { name: 'Electricidad domiciliaria e industrial', icon: 'bolt', desc: 'Instalaciones, tableros, motores, comandos y seguridad eléctrica.', link: '' },
+  ],
+  // Habilidades. TODO: ajustá con las herramientas que uses de verdad (ej.: Fusion 360, Cura, PLC, etc.).
+  skills: [
+    { group: 'Electricidad', items: ['Instalaciones domiciliarias', 'Electricidad industrial', 'Tableros y protecciones'] },
+    { group: 'Electromecánica y automatización', items: ['Mantenimiento electromecánico', 'Comandos y automatismos'] },
+    { group: 'Diseño e impresión 3D', items: ['Modelado 3D', 'Impresión FDM'] },
+    { group: 'Gaming y tecnología', items: ['Armado y configuración de PC', 'Videojuegos'] },
+  ],
+  // Contacto. TODO: completá las URLs (vacío = "a completar"). Para mail usá "mailto:tu@mail.com".
+  contacts: [
+    { label: 'Email', icon: 'mail', url: '' },
+    { label: 'GitHub', icon: 'pc', url: '' },
+    { label: 'Instagram', icon: 'camera', url: 'https://www.instagram.com/elemec.arg/' },
+    { label: 'LinkedIn', icon: 'user', url: '' },
+  ],
+  // Fotos y videos de Instagram que se muestran en "Mis fotos". Pegá el link de cada publicación o reel.
+  instagram: {
+    user: 'elemec.arg',
+    url: 'https://www.instagram.com/elemec.arg/',
+    posts: [
+      'https://www.instagram.com/p/Dgbo2XQkb1l/',
+      'https://www.instagram.com/p/DgbosihkeIK/',
+      'https://www.instagram.com/reel/DgboXurxOYO/',
+      'https://www.instagram.com/reel/DgboJhVxPIo/',
+      'https://www.instagram.com/reel/De7Hw4FCr7U/',
+      'https://www.instagram.com/reel/De5cKoLi6ml/',
+    ],
+  },
+  // Hilo de ofertas de 3DGames ("page99999" siempre abre la última página).
+  offersThread: 'https://foros.3dgames.com.ar/threads/1111950-ofertas-online-argentina-2-0/page99999',
+};
+
+// Feeds RSS por defecto (se pueden agregar/quitar desde "Noticias Tech").
+const DEFAULT_FEEDS = [
+  { id: 'xataka', name: 'Xataka', url: 'https://feeds.weblogssl.com/xataka2' },
+  { id: 'genbeta', name: 'Genbeta', url: 'https://feeds.weblogssl.com/genbeta' },
+  { id: 'infobae', name: 'Infobae Tecno', url: 'https://www.infobae.com/arc/outboundfeeds/rss/category/tecno/' },
+  // RedUSERS (https://www.redusers.com/noticias/feed/) hoy no se puede leer vía proxy; probalo desde «Agregar fuente».
+  { id: 'hn', name: 'Hacker News', url: 'https://hnrss.org/frontpage' },
+  { id: 'hackaday', name: 'Hackaday', url: 'https://hackaday.com/blog/feed/' },
+  { id: '3dnatives', name: '3Dnatives ES', url: 'https://www.3dnatives.com/es/feed/' },
+];
+
+// Posts de respaldo: se usan solo si no se puede leer posts.json (por ej. abriendo el archivo con doble clic).
+// La fuente "oficial" de tus posts es posts.json.
+const FALLBACK_POSTS = [
+  { id: 'bienvenida', title: 'Arrancó fernandez.dev.ar', date: '2026-12-01T20:30', tags: ['novedades'],
+    body: '¡Bienvenidos! Este es mi rincón en internet, armado con onda de escritorio del 2000 porque la nostalgia pega fuerte.\n\nAcá voy a ir subiendo lo que voy haciendo y aprendiendo.' },
+];
+
+/* =========================================================
+   Utilidades
+   ========================================================= */
+const AR = 'America/Argentina/Buenos_Aires';
+const $ = (s, r = document) => r.querySelector(s);
+const bus = new EventTarget();
+const emit = n => bus.dispatchEvent(new Event(n));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('fdev.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('fdev.' + k, JSON.stringify(v)); } catch {} },
+};
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k === 'html') e.innerHTML = v; // solo para íconos SVG propios
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value') e.value = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = u => { try { const x = new URL(u); return /^https?:$|^mailto:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+const isMobile = () => document.body.classList.contains('m');
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'post';
+function nowAR() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: AR, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+function fmtPostDate(s) { const [d, t] = String(s || '').split('T'); const [y, m, dd] = (d || '').split('-'); return dd ? `${dd}/${m}/${y}${t ? ' · ' + t.slice(0, 5) + ' h' : ''}` : s; }
+const fmtNews = t => t ? new Intl.DateTimeFormat('es-AR', { timeZone: AR, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(t) : '—';
+const fmtTime = t => new Intl.DateTimeFormat('es-AR', { timeZone: AR, hour: '2-digit', minute: '2-digit', hour12: false }).format(t);
+
+/* =========================================================
+   Íconos (SVG propios, 32x32)
+   ========================================================= */
+const ICONS = {
+  pc: '<rect x="4" y="3" width="24" height="18" fill="#D4D0C8" stroke="#000"/><rect x="7" y="6" width="18" height="12" fill="#0A6E8E"/><rect x="7" y="6" width="18" height="3" fill="#3A9EC5"/><rect x="12" y="21" width="8" height="3" fill="#808080"/><rect x="5" y="24" width="22" height="5" fill="#D4D0C8" stroke="#000"/><rect x="20" y="26" width="4" height="1" fill="#0A0"/>',
+  folder: '<path d="M2 7h10l2 3h16v18H2z" fill="#E0B840" stroke="#6A4C00"/><path d="M2 12h28v16H2z" fill="#FFE08A" stroke="#6A4C00"/><path d="M3 13h26" stroke="#FFF3C4"/>',
+  globe: '<circle cx="15" cy="14" r="11" fill="#2F7FD8" stroke="#0A246A"/><path d="M6 10c4 1 5-2 8 1s0 5 3 7M18 4c-1 3 3 4 6 3M20 21c1-3 4-3 5-5" fill="none" stroke="#3DBB3D" stroke-width="3"/><rect x="14" y="19" width="16" height="11" fill="#fff" stroke="#000"/><path d="M16 22h12M16 24h12M16 26h8" stroke="#000"/>',
+  mail: '<rect x="3" y="8" width="26" height="17" fill="#fff" stroke="#000"/><path d="M3 8l13 10L29 8" fill="none" stroke="#000"/><path d="M3 25l10-8M29 25l-10-8" stroke="#808080"/>',
+  trash: '<path d="M8 10h16l-2 19H10z" fill="#C8D4D8" stroke="#2C3A40"/><rect x="6" y="7" width="20" height="3" fill="#E8EEF0" stroke="#2C3A40"/><path d="M12 13v13M16 13v13M20 13v13" stroke="#7A8A90"/>',
+  trashFull: '<path d="M9 7l3-5 4 3 5-2 3 5z" fill="#fff" stroke="#000"/><path d="M8 10h16l-2 19H10z" fill="#C8D4D8" stroke="#2C3A40"/><rect x="6" y="7" width="20" height="3" fill="#E8EEF0" stroke="#2C3A40"/><path d="M12 13v13M16 13v13M20 13v13" stroke="#7A8A90"/>',
+  note: '<rect x="6" y="3" width="20" height="26" fill="#fff" stroke="#000"/><rect x="6" y="3" width="20" height="4" fill="#4A7FC8" stroke="#000"/><path d="M9 11h14M9 14h14M9 17h14M9 20h10M9 23h12" stroke="#6A6A6A"/>',
+  doc: '<path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#000"/><path d="M20 3v6h6" fill="#D4D0C8" stroke="#000"/><path d="M10 13h13M10 16h13M10 19h13M10 22h9" stroke="#0A246A"/>',
+  user: '<circle cx="16" cy="10" r="6" fill="#F0C090" stroke="#000"/><path d="M5 29c0-8 5-11 11-11s11 3 11 11z" fill="#3A6EA5" stroke="#000"/>',
+  power: '<circle cx="16" cy="17" r="10" fill="none" stroke="#C00" stroke-width="3"/><rect x="12" y="2" width="8" height="10" fill="#D4D0C8"/><rect x="14" y="3" width="4" height="13" fill="#C00"/>',
+  camera: '<rect x="3" y="9" width="26" height="18" fill="#5A5A5A" stroke="#000"/><rect x="10" y="5" width="9" height="5" fill="#7A7A7A" stroke="#000"/><circle cx="16" cy="18" r="7" fill="#222" stroke="#C8C8C8" stroke-width="2"/><circle cx="16" cy="18" r="3" fill="#3A6EA5"/><rect x="23" y="11" width="4" height="2" fill="#F6B40E"/>',
+  tag: '<path d="M3 14V3h11l15 15-11 11z" fill="#D82C2C" stroke="#600"/><circle cx="8.5" cy="8.5" r="2.2" fill="#fff" stroke="#600"/><text x="18" y="22" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Tahoma,sans-serif" transform="rotate(-45 18 18)">$</text>',
+  info: '<circle cx="16" cy="16" r="13" fill="#fff" stroke="#0A246A" stroke-width="2"/><rect x="14" y="13" width="4" height="11" fill="#0A246A"/><rect x="14" y="7" width="4" height="4" fill="#0A246A"/>',
+  warn: '<path d="M16 3l14 25H2z" fill="#FFD800" stroke="#000"/><rect x="14" y="11" width="4" height="9" fill="#000"/><rect x="14" y="22" width="4" height="3" fill="#000"/>',
+  question: '<circle cx="16" cy="16" r="13" fill="#fff" stroke="#0A246A" stroke-width="2"/><path d="M11 12c0-3 2-5 5-5s5 2 5 4c0 4-5 4-5 8" fill="none" stroke="#0A246A" stroke-width="3"/><rect x="14" y="22" width="4" height="3" fill="#0A246A"/>',
+  rss: '<rect x="3" y="3" width="26" height="26" fill="#F58A1F" stroke="#A04C00"/><circle cx="10" cy="22" r="2.5" fill="#fff"/><path d="M8 14a10 10 0 0 1 10 10M8 8a16 16 0 0 1 16 16" fill="none" stroke="#fff" stroke-width="3"/>',
+  cube: '<path d="M16 3l12 6v14l-12 6-12-6V9z" fill="#E8833A" stroke="#000"/><path d="M16 3l12 6-12 6-12-6z" fill="#F6A55E" stroke="#000"/><path d="M16 15v14" stroke="#000"/><path d="M4 9v14l12 6V15z" fill="#C86A26" stroke="#000"/>',
+  pad: '<path d="M7 11h18c3 0 4 3 4 7s-1 8-4 8c-3 0-4-4-6-4h-6c-2 0-3 4-6 4s-4-4-4-8 1-7 4-7z" fill="#555" stroke="#000"/><path d="M10 15v6M7 18h6" stroke="#fff" stroke-width="2"/><circle cx="22" cy="16" r="1.6" fill="#F44"/><circle cx="25" cy="19" r="1.6" fill="#4C4"/>',
+  bolt: '<path d="M19 2L6 18h8l-3 12 15-18h-9z" fill="#FFD800" stroke="#000"/>',
+  gear: '<circle cx="16" cy="16" r="10" fill="none" stroke="#5A6468" stroke-width="5" stroke-dasharray="4 3.85"/><circle cx="16" cy="16" r="8" fill="#B8C4C8" stroke="#000"/><circle cx="16" cy="16" r="3" fill="#fff" stroke="#000"/>',
+  refresh: '<path d="M25 12a10 10 0 1 0 1 7" fill="none" stroke="#1A7A1A" stroke-width="3"/><path d="M27 4v10H17z" fill="#1A7A1A"/>',
+  plus: '<rect x="13" y="4" width="6" height="24" fill="#1A7A1A"/><rect x="4" y="13" width="24" height="6" fill="#1A7A1A"/>',
+  minus: '<rect x="4" y="13" width="24" height="6" fill="#B00"/>',
+  check: '<path d="M4 16l8 8L28 6" fill="none" stroke="#0A246A" stroke-width="5"/>',
+  save: '<rect x="4" y="4" width="24" height="24" fill="#3A5A9A" stroke="#000"/><rect x="9" y="4" width="14" height="9" fill="#fff" stroke="#000"/><rect x="18" y="6" width="3" height="5" fill="#3A5A9A"/><rect x="8" y="18" width="16" height="10" fill="#D4D0C8" stroke="#000"/>',
+  export: '<path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#000"/><path d="M11 18h8M15 12l6 6-6 6" fill="none" stroke="#1A7A1A" stroke-width="3"/>',
+  copy: '<rect x="4" y="4" width="16" height="19" fill="#fff" stroke="#000"/><rect x="12" y="10" width="16" height="19" fill="#fff" stroke="#000"/><path d="M15 15h10M15 19h10M15 23h7" stroke="#808080"/>',
+};
+// Sol de Mayo: 8 rayos rectos y 8 flamígeros (ondulados) alrededor de un rostro.
+ICONS.sun = (() => {
+  let s = '';
+  for (let i = 0; i < 16; i++) {
+    s += i % 2 === 0
+      ? `<path transform="rotate(${i * 22.5} 16 16)" d="M14.8 9.2L16 .4l1.2 8.8z" fill="#F6B40E" stroke="#85340A" stroke-width=".45"/>`
+      : `<path transform="rotate(${i * 22.5} 16 16)" d="M16 9.2q-1.7-1.4 0-2.8t0-2.8q-1.3-1 0-2.2" fill="none" stroke="#D99A00" stroke-width="1.4" stroke-linecap="round"/>`;
+  }
+  return s + '<circle cx="16" cy="16" r="7.3" fill="#F6B40E" stroke="#85340A" stroke-width=".8"/>'
+    + '<path d="M12.5 13.9q1.1-.9 2.2 0M17.3 13.9q1.1-.9 2.2 0" fill="none" stroke="#85340A" stroke-width=".7"/>'
+    + '<circle cx="13.6" cy="15.1" r=".75" fill="#85340A"/><circle cx="18.4" cy="15.1" r=".75" fill="#85340A"/>'
+    + '<path d="M16 15v2.7h-.9" fill="none" stroke="#85340A" stroke-width=".7"/>'
+    + '<path d="M13.7 19.3q2.3 1.6 4.6 0" fill="none" stroke="#85340A" stroke-width=".8"/>';
+})();
+function icon(name, extra) { return h('span', { class: 'ic' + (extra ? ' ' + extra : ''), 'aria-hidden': 'true', html: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">${ICONS[name] || ICONS.doc}</svg>` }); }
+const G = {
+  min: '<svg width="8" height="7" viewBox="0 0 8 7"><rect x="1" y="5" width="6" height="2"/></svg>',
+  max: '<svg width="9" height="9" viewBox="0 0 9 9"><path fill-rule="evenodd" d="M0 0h9v9H0zM1 2v6h7V2z"/></svg>',
+  res: '<svg width="9" height="9" viewBox="0 0 9 9"><path fill-rule="evenodd" d="M2 0h7v6H8V2H2z M0 3h7v6H0zM1 5v3h5V5z"/></svg>',
+  x: '<svg width="8" height="7" viewBox="0 0 8 7"><path d="M0 0h2l2 2 2-2h2L5 3.5 8 7H6L4 5 2 7H0l3-3.5z"/></svg>',
+};
+
+/* =========================================================
+   Gestor de ventanas
+   ========================================================= */
+const desk = $('#desk');
+const WM = { wins: new Map(), z: 10, active: null, cascade: 0 };
+const APPS = {};
+
+function openApp(id, arg) {
+  const w = WM.wins.get(id);
+  if (w) { w.el.classList.remove('min'); focusWin(id); w.spec.onReopen?.(arg); return w; }
+  if (!APPS[id]) return;
+  return createWin(id, APPS[id](arg));
+}
+
+function createWin(id, s) {
+  const btn = (cls, label, svg, fn) => h('button', { class: 'tbtn ' + cls, title: label, 'aria-label': label, html: svg, onclick: e => { e.stopPropagation(); fn(); } });
+  const maxBtn = s.dialog ? null : btn('mx', 'Maximizar', G.max, () => toggleMax(id));
+  const title = h('div', { class: 'title' }, icon(s.icon || 'doc'), h('span', { class: 'tt' }, s.title),
+    s.dialog ? null : btn('mn', 'Minimizar', G.min, () => minimize(id)), maxBtn,
+    btn('x', 'Cerrar', G.x, () => closeWin(id)));
+  const grip = (!s.dialog && s.resizable !== false) ? h('div', { class: 'grip' }) : null;
+  const el = h('section', { class: 'win' + (s.dialog ? ' dlg' : ''), role: 'dialog', 'aria-label': s.title },
+    title, h('div', { class: 'wbody' }, s.body), s.status || null, grip);
+  desk.append(el);
+
+  const dw = desk.clientWidth, dh = desk.clientHeight;
+  const w = Math.min(s.w || 520, dw - 16);
+  const hh = s.h === 'auto' ? null : Math.min(s.h || 380, dh - 16);
+  let x, y;
+  if (s.dialog) { x = (dw - w) / 2; y = Math.max(20, dh * 0.22); }
+  else { x = Math.min(110 + WM.cascade * 26, dw - w - 8); y = Math.min(16 + WM.cascade * 26, dh - (hh || 200) - 8); WM.cascade = (WM.cascade + 1) % 7; }
+  Object.assign(el.style, { left: Math.max(0, x) + 'px', top: Math.max(0, y) + 'px', width: w + 'px', height: hh ? hh + 'px' : 'auto' });
+
+  const win = { id, el, spec: s, titleEl: title, maxBtn };
+  WM.wins.set(id, win);
+  el.addEventListener('pointerdown', () => focusWin(id), true);
+  title.addEventListener('dblclick', e => { if (!s.dialog && !e.target.closest('button')) toggleMax(id); });
+
+  // Arrastrar
+  title.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button') || isMobile() || el.classList.contains('max')) return;
+    const r = el.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top;
+    title.setPointerCapture(e.pointerId);
+    const mv = ev => {
+      const nx = Math.max(-r.width + 80, Math.min(ev.clientX - ox, innerWidth - 80));
+      const ny = Math.max(0, Math.min(ev.clientY - oy, desk.clientHeight - 20));
+      el.style.left = nx + 'px'; el.style.top = ny + 'px';
+    };
+    const up = () => { title.removeEventListener('pointermove', mv); title.removeEventListener('pointerup', up); title.removeEventListener('pointercancel', up); };
+    title.addEventListener('pointermove', mv); title.addEventListener('pointerup', up); title.addEventListener('pointercancel', up);
+  });
+  // Redimensionar
+  grip?.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation(); focusWin(id);
+    const r = el.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
+    grip.setPointerCapture(e.pointerId);
+    const mv = ev => { el.style.width = Math.max(260, r.width + ev.clientX - sx) + 'px'; el.style.height = Math.max(160, r.height + ev.clientY - sy) + 'px'; };
+    const up = () => { grip.removeEventListener('pointermove', mv); grip.removeEventListener('pointerup', up); };
+    grip.addEventListener('pointermove', mv); grip.addEventListener('pointerup', up);
+  });
+
+  focusWin(id);
+  return win;
+}
+
+function focusWin(id) {
+  const w = WM.wins.get(id); if (!w) return;
+  if (WM.active !== id || w.el.style.zIndex == '') w.el.style.zIndex = ++WM.z;
+  WM.active = id;
+  for (const [k, o] of WM.wins) o.el.classList.toggle('active', k === id);
+  renderTasks();
+}
+function focusTop() {
+  let best = null;
+  for (const w of WM.wins.values()) if (!w.el.classList.contains('min') && (!best || +w.el.style.zIndex > +best.el.style.zIndex)) best = w;
+  if (best) focusWin(best.id); else { WM.active = null; for (const w of WM.wins.values()) w.el.classList.remove('active'); renderTasks(); }
+}
+function minimize(id) { const w = WM.wins.get(id); if (!w) return; w.el.classList.add('min'); if (WM.active === id) { WM.active = null; focusTop(); } else renderTasks(); }
+function toggleMax(id) {
+  const w = WM.wins.get(id); if (!w) return;
+  const m = w.el.classList.toggle('max');
+  if (w.maxBtn) { w.maxBtn.innerHTML = m ? G.res : G.max; w.maxBtn.title = m ? 'Restaurar' : 'Maximizar'; w.maxBtn.setAttribute('aria-label', w.maxBtn.title); }
+}
+async function closeWin(id, force) {
+  const w = WM.wins.get(id); if (!w) return;
+  if (!force && w.spec.beforeClose && !(await w.spec.beforeClose())) return;
+  WM.wins.delete(id); w.el.remove();
+  w.spec.onClose?.();
+  if (WM.active === id) WM.active = null;
+  focusTop();
+}
+
+/* Diálogos tipo MessageBox */
+function msgbox(title, text, { icon: ic = 'info', buttons = ['Aceptar'] } = {}) {
+  return new Promise(res => {
+    const id = 'msg' + Math.random().toString(36).slice(2);
+    let done = false;
+    const finish = v => { if (done) return; done = true; closeWin(id, true); res(v); };
+    const body = h('div', { class: 'msg' }, h('div', { class: 'msg-row' }, icon(ic), h('p', {}, text)),
+      h('div', { class: 'btnrow c' }, buttons.map((b, i) => h('button', { class: 'btn', onclick: () => finish(i) }, b))));
+    createWin(id, { title, icon: ic, w: 360, h: 'auto', body, dialog: true, onClose: () => finish(-1) });
+    body.querySelector('.btn').focus();
+  });
+}
+
+/* =========================================================
+   Barra de tareas, menú Inicio, reloj y globos
+   ========================================================= */
+const tasksEl = $('#tasks');
+function renderTasks() {
+  tasksEl.replaceChildren(...[...WM.wins.values()].map(w => h('button', {
+    class: 'btn task' + (WM.active === w.id && !w.el.classList.contains('min') ? ' on' : ''), title: w.spec.title,
+    onclick: () => {
+      if (w.el.classList.contains('min')) { w.el.classList.remove('min'); focusWin(w.id); }
+      else if (WM.active === w.id) minimize(w.id); else focusWin(w.id);
+    },
+  }, icon(w.spec.icon || 'doc'), h('span', {}, w.spec.title))));
+}
+
+const startBtn = $('#startbtn'), startMenu = $('#startmenu');
+startBtn.append(icon('sun', 'smooth'), 'Inicio');
+const START_ITEMS = [
+  ['folder', 'Mis Blogs', () => openApp('blog')],
+  ['note', 'Nuevo post', () => openEditor()],
+  ['globe', 'Noticias Tech', () => openApp('news', 'all')],
+  ['tag', 'Ofertas', () => openApp('news', 'ofertas')],
+  ['camera', 'Mis fotos y videos', () => openApp('insta')],
+  null,
+  ['pc', 'Mi PC', () => openApp('mypc')],
+  ['info', 'Propiedades del Sistema', () => openApp('props', 'general')],
+  ['mail', 'Contacto', () => openApp('props', 'contacto')],
+  ['trash', 'Papelera de reciclaje', () => openApp('trash')],
+  null,
+  ['power', 'Apagar el sistema...', shutdown],
+];
+$('#smitems').append(...START_ITEMS.map(it => it ? h('button', { class: 'sm-item', role: 'menuitem', onclick: () => { toggleStart(false); it[2](); } }, icon(it[0]), it[1]) : h('div', { class: 'sm-sep' })));
+function toggleStart(v) {
+  const open = v ?? !startMenu.classList.contains('open');
+  startMenu.classList.toggle('open', open); startBtn.classList.toggle('on', open); startBtn.setAttribute('aria-expanded', open);
+  startMenu.style.zIndex = WM.z + 100;
+  if (open) startMenu.querySelector('.sm-item').focus();
+}
+startBtn.addEventListener('click', e => { e.stopPropagation(); toggleStart(); });
+document.addEventListener('pointerdown', e => { if (!startMenu.contains(e.target) && !startBtn.contains(e.target)) toggleStart(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') toggleStart(false);
+  if (startMenu.classList.contains('open') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    const items = [...startMenu.querySelectorAll('.sm-item')]; const i = items.indexOf(document.activeElement);
+    items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); e.preventDefault();
+  }
+});
+
+async function shutdown() {
+  const r = await msgbox('Apagar el sistema', '¿Seguro que querés apagar el equipo?', { icon: 'power', buttons: ['Apagar', 'Cancelar'] });
+  if (r !== 0) return;
+  const off = $('#off'); off.style.display = 'grid'; off.focus();
+  const on = () => location.reload();
+  off.onclick = on; off.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') on(); };
+}
+
+function tickClock() {
+  const now = new Date();
+  $('#clock').textContent = fmtTime(now);
+  $('#clock').title = new Intl.DateTimeFormat('es-AR', { timeZone: AR, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now) + ' (hora de Argentina)';
+}
+tickClock(); setInterval(tickClock, 5000);
+
+let balloonTimer;
+function balloon(title, text, onClick, ic = 'rss') {
+  document.querySelector('.balloon')?.remove(); clearTimeout(balloonTimer);
+  const b = h('div', { class: 'balloon', role: 'status' },
+    h('h4', {}, icon(ic), title), h('p', {}, text),
+    h('button', { class: 'bx', 'aria-label': 'Cerrar aviso', html: G.x, onclick: e => { e.stopPropagation(); b.remove(); } }));
+  b.addEventListener('click', () => { b.remove(); onClick?.(); });
+  document.body.append(b);
+  balloonTimer = setTimeout(() => b.remove(), 9000);
+}
+const trayNews = $('#traynews');
+trayNews.prepend(icon('rss'));
+trayNews.addEventListener('click', () => openApp('news'));
+
+/* =========================================================
+   Íconos del escritorio
+   ========================================================= */
+const DESKTOP = [
+  { id: 'mypc', label: 'Mi PC', icon: 'pc', open: () => openApp('mypc') },
+  { id: 'blog', label: 'Mis Blogs', icon: 'folder', open: () => openApp('blog') },
+  { id: 'news', label: 'Noticias Tech', icon: 'globe', open: () => openApp('news', 'all') },
+  { id: 'ofertas', label: 'Ofertas', icon: 'tag', open: () => openApp('news', 'ofertas') },
+  { id: 'insta', label: 'Mis fotos', icon: 'camera', open: () => openApp('insta') },
+  { id: 'contact', label: 'Contacto', icon: 'mail', open: () => openApp('props', 'contacto') },
+  { id: 'trash', label: 'Papelera de reciclaje', icon: 'trash', open: () => openApp('trash') },
+];
+const coarse = matchMedia('(pointer: coarse)');
+function iconGrid(container, items) {
+  container.replaceChildren(...items.map(it => {
+    const b = h('button', { class: 'dicon', role: 'listitem', 'data-id': it.id, title: it.label }, icon(it.icon), h('span', {}, it.label));
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      container.querySelectorAll('.dicon.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+      if (coarse.matches || isMobile()) it.open();
+    });
+    b.addEventListener('dblclick', () => { if (!coarse.matches && !isMobile()) it.open(); });
+    b.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); it.open(); } });
+    return b;
+  }));
+  container.addEventListener('click', () => container.querySelectorAll('.dicon.sel').forEach(x => x.classList.remove('sel')));
+}
+iconGrid($('#icons'), DESKTOP);
+function refreshTrashIcon() {
+  const full = store.get('trash', []).length > 0;
+  const el = $('#icons [data-id="trash"] .ic');
+  if (el) el.innerHTML = `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">${ICONS[full ? 'trashFull' : 'trash']}</svg>`;
+}
+
+/* =========================================================
+   Blog: posts (posts.json + localStorage)
+   ========================================================= */
+let basePosts = FALLBACK_POSTS;
+async function loadBasePosts() {
+  try {
+    const r = await fetch('posts.json', { cache: 'no-store' });
+    if (r.ok) { const j = await r.json(); if (Array.isArray(j)) basePosts = j; }
+  } catch { /* abierto como archivo local: se usan los posts de respaldo */ }
+}
+function postMap() {
+  const m = new Map();
+  for (const p of basePosts) if (p && p.id) m.set(p.id, { ...p, source: 'json' });
+  for (const p of store.get('posts', [])) m.set(p.id, { ...p, source: m.has(p.id) ? 'edited' : 'local' });
+  return m;
+}
+function allPosts() {
+  const hidden = new Set([...store.get('trash', []), ...store.get('hidden', [])]);
+  return [...postMap().values()].filter(p => !hidden.has(p.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
+function trashedPosts() { const m = postMap(); return store.get('trash', []).map(id => m.get(id)).filter(Boolean); }
+
+function inlineMd(s) {
+  return esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+function renderBody(md) {
+  return String(md || '').replace(/\r/g, '').split(/\n{2,}/).map(block => {
+    const lines = block.split('\n');
+    if (block.startsWith('## ')) return `<h3>${inlineMd(block.slice(3))}</h3>`;
+    if (lines.every(l => /^[-*] /.test(l))) return `<ul>${lines.map(l => `<li>${inlineMd(l.slice(2))}</li>`).join('')}</ul>`;
+    return `<p>${lines.map(inlineMd).join('<br>')}</p>`;
+  }).join('');
+}
+
+APPS.blog = (initial) => {
+  let sel = initial || null;
+  const list = h('div', { class: 'field postlist', tabindex: 0, role: 'listbox', 'aria-label': 'Entradas' });
+  const reader = h('article', { class: 'reader' });
+  const st1 = h('div'), st2 = h('div');
+  const cur = () => allPosts().find(p => p.id === sel);
+  const btnEdit = h('button', { class: 'tb', onclick: () => { const p = cur(); if (p) openEditor(p); } }, icon('note'), h('span', { class: 'lbl' }, 'Editar'));
+  const btnDel = h('button', { class: 'tb', onclick: async () => {
+    const p = cur(); if (!p) return;
+    const r = await msgbox('Confirmar eliminación', `¿Querés mandar «${p.title}» a la Papelera de reciclaje?`, { icon: 'question', buttons: ['Sí', 'No'] });
+    if (r === 0) { store.set('trash', [...new Set([...store.get('trash', []), p.id])]); emit('posts'); }
+  } }, icon('trash'), h('span', { class: 'lbl' }, 'Eliminar'));
+
+  function render() {
+    const posts = allPosts();
+    if (!posts.some(p => p.id === sel)) sel = posts[0]?.id || null;
+    list.replaceChildren(...posts.map(p => h('div', { class: 'pli' + (p.id === sel ? ' sel' : ''), role: 'option', 'aria-selected': p.id === sel, onclick: () => { sel = p.id; grid.classList.add('detail'); render(); } },
+      h('b', {}, p.title), h('small', {}, fmtPostDate(p.date) + (p.source !== 'json' ? ' · sin publicar' : '')))));
+    if (!posts.length) list.append(h('div', { class: 'empty' }, 'Todavía no hay entradas. Tocá «+ Nuevo Post».'));
+    const p = cur();
+    reader.replaceChildren(h('button', { class: 'btn back', onclick: () => grid.classList.remove('detail') }, '‹ Volver a la lista'));
+    if (p) {
+      if (p.source !== 'json') reader.append(h('div', { class: 'note' }, 'Este post está guardado solo en este navegador. Usá «Exportar JSON» y subí el posts.json para que lo vea todo el mundo.'));
+      reader.append(h('h2', {}, p.title), h('div', { class: 'meta' }, 'Publicado el ', fmtPostDate(p.date), ' por ', CONFIG.name, ' ', (p.tags || []).map(t => h('span', { class: 'tag' }, t))));
+      reader.append(h('div', { html: renderBody(p.body) }));
+      reader.scrollTop = 0;
+    } else reader.append(h('div', { class: 'ph' }, 'Seleccioná una entrada para leerla.'));
+    btnEdit.disabled = btnDel.disabled = !p;
+    st1.textContent = posts.length + (posts.length === 1 ? ' entrada' : ' entradas');
+    st2.textContent = p ? (p.source === 'json' ? 'Publicado' : 'Solo en este navegador') : '';
+    list.querySelector('.sel')?.scrollIntoView({ block: 'nearest' });
+  }
+  list.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault(); const posts = allPosts(); const i = posts.findIndex(p => p.id === sel);
+    const n = posts[Math.max(0, Math.min(posts.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; if (n) { sel = n.id; render(); }
+  });
+  const grid = h('div', { class: 'blog' + (initial ? ' detail' : '') }, list, reader);
+  const onPosts = () => render();
+  bus.addEventListener('posts', onPosts);
+  render();
+  const toolbar = h('div', { class: 'toolbar' },
+    h('button', { class: 'tb', onclick: () => openEditor() }, icon('plus'), h('b', {}, 'Nuevo Post')),
+    h('div', { class: 'sep' }), btnEdit, btnDel, h('div', { class: 'sep' }),
+    h('button', { class: 'tb', onclick: () => openApp('export') }, icon('export'), h('span', { class: 'lbl' }, 'Exportar JSON')));
+  return {
+    title: 'Mis Blogs', icon: 'folder', w: 720, h: 470,
+    body: h('div', { class: 'col' }, toolbar, grid),
+    status: h('div', { class: 'status' }, st1, st2),
+    onClose: () => bus.removeEventListener('posts', onPosts),
+    onReopen: id => { if (id) { sel = id; grid.classList.add('detail'); render(); } },
+  };
+};
+
+function openEditor(post) {
+  if (WM.wins.has('editor')) { openApp('editor'); return; }
+  openApp('editor', post);
+}
+APPS.editor = (post) => {
+  let dirty = false;
+  const fTitle = h('input', { type: 'text', value: post?.title || '', placeholder: 'Título del post', maxlength: 140 });
+  const fDate = h('input', { type: 'datetime-local', value: post?.date || nowAR() });
+  const fTags = h('input', { type: 'text', value: (post?.tags || []).join(', '), placeholder: 'ej.: impresión 3d, electricidad' });
+  const ta = h('textarea', { spellcheck: 'true', placeholder: 'Escribí acá...\n\nSeparás párrafos con una línea en blanco.\n## Subtítulo   - item de lista   **negrita**   `código`   [texto](https://link)' });
+  ta.value = post?.body || '';
+  const pos = h('div', {}, 'Ln 1, Col 1'), chars = h('div', {}, '');
+  const upd = () => {
+    const before = ta.value.slice(0, ta.selectionStart).split('\n');
+    pos.textContent = `Ln ${before.length}, Col ${before.at(-1).length + 1}`;
+    chars.textContent = ta.value.length + ' caracteres';
+  };
+  [fTitle, fDate, fTags, ta].forEach(i => i.addEventListener('input', () => { dirty = true; upd(); }));
+  ['keyup', 'click', 'select'].forEach(ev => ta.addEventListener(ev, upd));
+  const wrap = (a, b, ph) => { const s = ta.selectionStart, e = ta.selectionEnd; ta.setRangeText(a + (ta.value.slice(s, e) || ph) + b, s, e, 'select'); ta.focus(); dirty = true; upd(); };
+  const prefix = p => { const ls = ta.value.lastIndexOf('\n', ta.selectionStart - 1) + 1; ta.setRangeText(p, ls, ls, 'end'); ta.focus(); dirty = true; upd(); };
+  async function save() {
+    const title = fTitle.value.trim(), body = ta.value.trim();
+    if (!title || !body) { await msgbox('Bloc de notas', 'Poné al menos un título y algo de texto.', { icon: 'warn' }); (title ? ta : fTitle).focus(); return; }
+    const id = post?.id || slug(title) + '-' + Date.now().toString(36);
+    const obj = { id, title, date: fDate.value || nowAR(), tags: fTags.value.split(',').map(t => t.trim()).filter(Boolean), body };
+    const local = store.get('posts', []); const i = local.findIndex(p => p.id === id);
+    if (i >= 0) local[i] = obj; else local.push(obj);
+    store.set('posts', local);
+    dirty = false; closeWin('editor', true); emit('posts'); openApp('blog', id);
+  }
+  ta.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); wrap('**', '**', 'negrita'); }
+  });
+  const tb = (ic, label, fn, title) => h('button', { class: 'tb', title: title || label, onclick: fn }, ic ? icon(ic) : null, h('span', ic ? { class: 'lbl' } : {}, label));
+  const toolbar = h('div', { class: 'toolbar' },
+    tb('save', 'Guardar', save, 'Guardar (Ctrl+S)'), h('div', { class: 'sep' }),
+    tb(null, 'B', () => wrap('**', '**', 'negrita'), 'Negrita (Ctrl+B)'),
+    tb(null, '</>', () => wrap('`', '`', 'código'), 'Código'),
+    tb(null, 'H', () => prefix('## '), 'Subtítulo'),
+    tb(null, '•', () => prefix('- '), 'Lista'),
+    tb(null, 'Link', () => wrap('[', '](https://)', 'texto'), 'Insertar link'),
+    h('div', { class: 'sep' }),
+    tb(null, 'Fecha', () => { fDate.value = nowAR(); dirty = true; }, 'Usar la fecha y hora actual'));
+  setTimeout(() => (post ? ta : fTitle).focus(), 30);
+  upd();
+  return {
+    title: (post ? post.title : 'Sin título') + ' - Bloc de notas', icon: 'note', w: 620, h: 480,
+    body: h('div', { class: 'col' }, toolbar, h('div', { class: 'ed' },
+      h('div', { class: 'ed-row' }, h('label', {}, 'Título:'), fTitle),
+      h('div', { class: 'ed-row' }, h('label', {}, 'Fecha:'), fDate, h('label', { style: 'width:auto' }, 'Etiquetas:'), fTags),
+      ta,
+      h('div', { class: 'btnrow' }, h('button', { class: 'btn', onclick: save }, 'Guardar'), h('button', { class: 'btn', onclick: () => closeWin('editor') }, 'Cancelar')))),
+    status: h('div', { class: 'status' }, h('div', {}, post ? 'Editando: ' + post.title : 'Post nuevo'), pos, chars),
+    beforeClose: async () => !dirty || (await msgbox('Bloc de notas', 'El texto cambió. ¿Descartás los cambios?', { icon: 'warn', buttons: ['Descartar', 'Cancelar'] })) === 0,
+  };
+};
+
+APPS.export = () => exportSpec('export', 'posts.json', allPosts().map(({ source, ...p }) => p), 'todos los posts (los publicados + los que escribiste acá)');
+APPS.exportOffers = () => exportSpec('exportOffers', 'ofertas.json', offers().map(({ source, ...o }) => o), 'todas las ofertas (las publicadas + las que agregaste acá)');
+function exportSpec(winId, file, data, what) {
+  const ta = h('textarea', { class: 'mono', readonly: true, style: 'flex:1' }); ta.value = JSON.stringify(data, null, 2);
+  const msg = h('span', {});
+  return {
+    title: 'Exportar ' + file, icon: 'export', w: 560, h: 440,
+    body: h('div', { class: 'col', style: 'gap:6px' },
+      h('p', { style: 'margin:2px 0 0' }, 'Este es tu ', h('b', {}, file), ` con ${what}. Reemplazá el archivo en tu hosting con este contenido y quedan publicados para todos.`),
+      ta,
+      h('div', { class: 'btnrow' }, msg,
+        h('button', { class: 'btn', onclick: async () => {
+          try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand('copy'); }
+          msg.textContent = 'Copiado al portapapeles. ';
+        } }, 'Copiar'),
+        h('button', { class: 'btn', onclick: () => {
+          const a = h('a', { href: URL.createObjectURL(new Blob([ta.value], { type: 'application/json' })), download: file });
+          document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        } }, 'Descargar'),
+        h('button', { class: 'btn', onclick: () => closeWin(winId) }, 'Cerrar'))),
+  };
+}
+
+APPS.trash = () => {
+  let sel = null;
+  const list = h('div', { class: 'field', style: 'flex:1' });
+  const st = h('div');
+  const bRest = h('button', { class: 'tb', onclick: () => {
+    if (!sel) return; store.set('trash', store.get('trash', []).filter(id => id !== sel)); sel = null; emit('posts');
+  } }, icon('refresh'), 'Restaurar');
+  const bEmpty = h('button', { class: 'tb', onclick: async () => {
+    const t = trashedPosts(); if (!t.length) return;
+    const r = await msgbox('Confirmar', `¿Vaciar la Papelera? Se van a borrar ${t.length} post(s) de este navegador y no se puede deshacer.`, { icon: 'warn', buttons: ['Sí', 'No'] });
+    if (r !== 0) return;
+    const ids = new Set(store.get('trash', []));
+    store.set('posts', store.get('posts', []).filter(p => !ids.has(p.id)));
+    const fromJson = t.filter(p => p.source !== 'local').map(p => p.id);
+    store.set('hidden', [...new Set([...store.get('hidden', []), ...fromJson])]);
+    store.set('trash', []); emit('posts');
+    if (fromJson.length) msgbox('Papelera', 'Algunos posts estaban publicados en posts.json: quedan ocultos en este navegador, pero para borrarlos del sitio usá «Exportar JSON» y subí el archivo nuevo.', { icon: 'info' });
+  } }, icon('trash'), 'Vaciar Papelera');
+  function render() {
+    const t = trashedPosts();
+    if (!t.some(p => p.id === sel)) sel = null;
+    list.replaceChildren(...t.map(p => h('div', { class: 'pli' + (p.id === sel ? ' sel' : ''), onclick: () => { sel = p.id; render(); } }, h('b', {}, p.title), h('small', {}, fmtPostDate(p.date)))));
+    if (!t.length) list.append(h('div', { class: 'empty' }, 'La Papelera está vacía.'));
+    bRest.disabled = !sel; bEmpty.disabled = !t.length;
+    st.textContent = t.length + ' objeto(s)';
+    refreshTrashIcon();
+  }
+  const on = () => render(); bus.addEventListener('posts', on); render();
+  return {
+    title: 'Papelera de reciclaje', icon: 'trash', w: 420, h: 320,
+    body: h('div', { class: 'col' }, h('div', { class: 'toolbar' }, bRest, bEmpty), list),
+    status: h('div', { class: 'status' }, st),
+    onClose: () => bus.removeEventListener('posts', on),
+  };
+};
+bus.addEventListener('posts', refreshTrashIcon);
+
+/* =========================================================
+   Noticias Tech (RSS)
+   ========================================================= */
+const News = { items: [], errors: {}, loading: false, updated: 0, sample: false, filter: 'all', sel: null };
+const feeds = () => store.get('feeds', DEFAULT_FEEDS);
+const readSet = () => new Set(store.get('read', []));
+const SAMPLE_NEWS = [
+  ['Sin conexión: estas son noticias de ejemplo', 'No se pudieron descargar los feeds (puede ser la red o el proxy). Probá con «Actualizar» en un rato.'],
+  ['Ejemplo: cómo calibrar la primera capa de tu impresora 3D', 'La primera capa define todo: nivelado, distancia de la boquilla y velocidad baja.'],
+  ['Ejemplo: domótica con microcontroladores baratos', 'Relés, sensores y un poco de código alcanzan para automatizar luces y riego.'],
+  ['Ejemplo: novedades en placas de video para gaming', 'Rendimiento, consumo y precios: qué conviene mirar antes de actualizar.'],
+].map(([title, summary], i) => ({ id: 'sample|' + i, feed: 'sample', feedName: 'Ejemplo', title, summary, link: '', date: Date.now() - i * 3600e3 }));
+
+function toText(html) { return (new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim(); }
+function parseDate(s) {
+  if (!s) return 0;
+  if (/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(s)) return Date.parse(s.replace(' ', 'T') + 'Z') || 0; // rss2json (UTC)
+  return Date.parse(s) || 0;
+}
+const normItem = (f, title, link, date, desc, author) => {
+  const l = safeUrl(link);
+  return { id: f.id + '|' + (l || title), feed: f.id, feedName: f.name, title: toText(title) || '(sin título)', link: l, date: parseDate(date), summary: toText(desc).slice(0, 700), author: toText(author) };
+};
+async function fetchT(url, ms = 10000) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return r; } finally { clearTimeout(t); }
+}
+async function fetchFeed(f) {
+  // 1) rss2json
+  try {
+    const j = await (await fetchT('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f.url))).json();
+    if (j.status === 'ok' && Array.isArray(j.items) && j.items.length) return j.items.map(it => normItem(f, it.title, it.link, it.pubDate, it.description || it.content, it.author));
+  } catch {}
+  // 2) allorigins / codetabs + parseo XML propio
+  let txt;
+  try { txt = await (await fetchT('https://api.allorigins.win/raw?url=' + encodeURIComponent(f.url))).text(); }
+  catch { txt = await (await fetchT('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(f.url))).text(); }
+  const doc = new DOMParser().parseFromString(txt, 'text/xml');
+  if (doc.querySelector('parsererror')) throw new Error('El feed no es XML válido');
+  const nodes = [...doc.querySelectorAll('item, entry')];
+  if (!nodes.length) throw new Error('El feed no tiene entradas');
+  return nodes.slice(0, 40).map(n => {
+    const g = tag => n.getElementsByTagName(tag)[0]?.textContent?.trim() || '';
+    let link = g('link'); if (!link) link = n.getElementsByTagName('link')[0]?.getAttribute('href') || '';
+    return normItem(f, g('title'), link, g('pubDate') || g('published') || g('updated') || g('dc:date'), g('description') || g('summary') || g('content'), g('author') || g('dc:creator'));
+  });
+}
+async function loadNews(manual) {
+  if (News.loading) return;
+  News.loading = true; emit('news');
+  const fs = feeds();
+  const res = await Promise.allSettled(fs.map(fetchFeed));
+  News.errors = {};
+  let items = [];
+  res.forEach((r, i) => { if (r.status === 'fulfilled') items.push(...r.value); else News.errors[fs[i].id] = r.reason?.message || 'Error'; });
+  News.sample = !items.length && fs.length > 0;
+  if (News.sample) items = SAMPLE_NEWS;
+  const seenIds = new Set(); items = items.filter(i => !seenIds.has(i.id) && seenIds.add(i.id)).sort((a, b) => b.date - a.date);
+  News.items = items; News.updated = Date.now(); News.loading = false;
+
+  if (!News.sample) {
+    const seen = new Set(store.get('seen', []));
+    const first = seen.size === 0;
+    const fresh = items.filter(i => !seen.has(i.id));
+    store.set('seen', [...new Set([...items.map(i => i.id), ...seen])].slice(0, 1000));
+    const ok = fs.length - Object.keys(News.errors).length;
+    if (first) balloon('Noticias Tech', `Se cargaron ${items.length} noticias de ${ok} fuente(s). Hacé clic para leerlas.`, () => openApp('news'));
+    else if (fresh.length) balloon('Hay noticias nuevas', `Llegaron ${fresh.length} noticia(s) nueva(s). Hacé clic para leerlas.`, () => openApp('news'));
+    else if (manual) balloon('Noticias Tech', 'Todo al día: no hay noticias nuevas.', null);
+  } else if (manual || !WM.wins.has('news')) {
+    balloon('Sin conexión', 'No se pudieron descargar los feeds. Por ahora te muestro noticias de ejemplo.', () => openApp('news'), 'warn');
+  }
+  emit('news');
+}
+function updateTray() {
+  const rs = readSet(); const unread = News.items.filter(i => !rs.has(i.id) && i.feed !== 'sample').length;
+  trayNews.classList.toggle('has', unread > 0);
+  trayNews.title = News.loading ? 'Descargando noticias...' : unread ? `Noticias Tech: ${unread} sin leer` : 'Noticias Tech';
+}
+bus.addEventListener('news', updateTray);
+function markRead(ids) { const rs = readSet(); ids.forEach(i => rs.add(i)); store.set('read', [...rs].slice(-1500)); }
+
+/* ---------- Ofertas (cargadas a mano: ofertas.json + este navegador) ---------- */
+let baseOffers = [];
+async function loadBaseOffers() {
+  try { const r = await fetch('ofertas.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (Array.isArray(j)) baseOffers = j; } } catch {}
+}
+function offers() {
+  const hidden = new Set(store.get('ofertasHidden', []));
+  const m = new Map();
+  for (const o of baseOffers) if (o && o.id) m.set(o.id, { ...o, source: 'json' });
+  for (const o of store.get('ofertas', [])) m.set(o.id, { ...o, source: 'local' });
+  return [...m.values()].filter(o => !hidden.has(o.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
+const offerItems = () => offers().map(o => ({
+  id: 'of|' + o.id, offerId: o.id, offer: o, feed: 'ofertas', feedName: o.store || 'Oferta',
+  title: o.title + (o.price ? ' — ' + o.price : ''), link: safeUrl(o.link || ''),
+  date: Date.parse(String(o.date || '') + ':00-03:00') || 0, summary: o.note || '', author: o.via || '',
+}));
+
+APPS.news = (initialFilter) => {
+  if (initialFilter) { News.filter = initialFilter; News.sel = null; }
+  const tree = h('ul', { class: 'field src', role: 'listbox', 'aria-label': 'Fuentes' });
+  const tbody = h('tbody');
+  const lv = h('div', { class: 'lv' }, h('table', {},
+    h('colgroup', {}, h('col'), h('col', { class: 'c-src', style: 'width:96px' }), h('col', { style: 'width:88px' })),
+    h('thead', {}, h('tr', {}, h('th', {}, 'Asunto'), h('th', { class: 'c-src' }, 'Fuente'), h('th', {}, 'Recibido'))), tbody));
+  const pv = h('article', { class: 'reader' });
+  const pvAdd = (...kids) => pv.append(...kids.flat(Infinity).filter(k => k != null && k !== false));
+  const ox = h('div', { class: 'ox' }, tree, h('div', { class: 'ox-right' }, lv, pv));
+  const st1 = h('div'), st2 = h('div'), st3 = h('div');
+  const bRemove = h('button', { class: 'tb', onclick: () => (News.filter === 'ofertas' ? removeOffer() : removeFeed()) }, icon('minus'), h('span', { class: 'lbl' }, 'Quitar fuente'));
+  const feedBtns = h('span', { style: 'display:contents' },
+    h('button', { class: 'tb', onclick: () => loadNews(true) }, icon('refresh'), h('span', { class: 'lbl' }, 'Actualizar')),
+    h('div', { class: 'sep' }),
+    h('button', { class: 'tb', onclick: addFeedDialog }, icon('plus'), h('span', { class: 'lbl' }, 'Agregar fuente')));
+  const offerBtns = h('span', { style: 'display:contents' },
+    h('button', { class: 'tb', onclick: addOfferDialog }, icon('plus'), h('span', { class: 'lbl' }, 'Agregar oferta')),
+    h('a', { class: 'tb', href: CONFIG.offersThread, target: '_blank', rel: 'noopener noreferrer', title: 'Abrir la última página del hilo de ofertas de 3DGames' }, icon('globe'), h('span', { class: 'lbl' }, 'Hilo 3DGames')),
+    h('button', { class: 'tb', onclick: () => openApp('exportOffers') }, icon('export'), h('span', { class: 'lbl' }, 'Exportar')));
+
+  const currentItems = () => News.filter === 'ofertas' ? offerItems() : News.items.filter(i => News.filter === 'all' || i.feed === News.filter);
+
+  function render() {
+    const fs = feeds(), rs = readSet(), ofs = offerItems();
+    if (!['all', 'ofertas'].includes(News.filter) && !fs.some(f => f.id === News.filter) && !(News.filter === 'sample' && News.sample)) News.filter = 'all';
+    const isOf = News.filter === 'ofertas';
+    const unreadOf = id => (id === 'ofertas' ? ofs : News.items.filter(i => id === 'all' || i.feed === id)).filter(i => !rs.has(i.id)).length;
+    const li = (id, name, ic, err) => {
+      const u = unreadOf(id);
+      return h('li', { class: (News.filter === id ? 'sel' : '') + (err ? ' err' : ''), role: 'option', 'aria-selected': News.filter === id, title: err ? 'Error: ' + err : name,
+        onclick: () => { News.filter = id; News.sel = null; ox.classList.remove('detail'); render(); } }, icon(ic), h('span', {}, name), u ? h('em', {}, `(${u})`) : null);
+    };
+    tree.replaceChildren(li('all', 'Todas', 'folder'), li('ofertas', 'Ofertas', 'tag'), ...(News.sample ? [li('sample', 'Ejemplo', 'doc')] : []), ...fs.map(f => li(f.id, f.name, 'rss', News.errors[f.id])));
+    if (!fs.length) tree.append(h('li', {}, h('button', { class: 'btn', onclick: () => { store.set('feeds', DEFAULT_FEEDS); loadNews(true); } }, 'Restaurar fuentes')));
+
+    const items = currentItems();
+    tbody.replaceChildren(...items.map(i => h('tr', { class: (rs.has(i.id) ? '' : 'unread') + (News.sel === i.id ? ' sel' : ''), onclick: () => select(i.id), ondblclick: () => i.link && open(i.link, '_blank', 'noopener') },
+      h('td', { title: i.title }, i.title), h('td', { class: 'c-src' }, i.feedName), h('td', {}, fmtNews(i.date)))));
+    if (!items.length) tbody.append(h('tr', {}, h('td', { colspan: 3, class: 'muted' },
+      isOf ? 'Todavía no hay ofertas cargadas.' : News.loading ? 'Descargando noticias...' : 'No hay noticias en esta carpeta.')));
+
+    const it = [...News.items, ...ofs].find(i => i.id === News.sel);
+    pv.replaceChildren(h('button', { class: 'btn back', onclick: () => ox.classList.remove('detail') }, '‹ Volver a la lista'));
+    if (it && it.offer) {
+      const o = it.offer;
+      pvAdd(h('h2', {}, o.title), o.price ? h('div', { class: 'offer-price' }, o.price) : null,
+        h('div', { class: 'meta' }, h('b', {}, 'Tienda: '), o.store || '—', h('br'), h('b', {}, 'Cargada: '), fmtNews(it.date), o.via ? [h('br'), h('b', {}, 'Vista en: '), o.via] : null),
+        o.note ? h('p', {}, o.note) : null,
+        o.source === 'local' ? h('div', { class: 'note' }, 'Esta oferta está guardada solo en este navegador. Usá «Exportar» y subí ofertas.json para publicarla.') : null,
+        h('div', { class: 'open' }, it.link ? h('a', { href: it.link, target: '_blank', rel: 'noopener noreferrer', class: 'btn', style: 'display:inline-block;text-decoration:none;color:#000' }, 'Ver oferta »') : null),
+        h('p', { class: 'muted', style: 'margin-top:12px;font-size:10px' }, 'Precios y stock pueden cambiar: verificá en la tienda antes de comprar.'));
+    } else if (it) {
+      pvAdd(h('h2', {}, it.title), h('div', { class: 'meta' }, h('b', {}, 'De: '), it.feedName, it.author ? ' — ' + it.author : '', h('br'), h('b', {}, 'Fecha: '), fmtNews(it.date)),
+        h('p', {}, it.summary || 'Sin resumen.'),
+        it.link ? h('div', { class: 'open' }, h('a', { href: it.link, target: '_blank', rel: 'noopener noreferrer', class: 'btn', style: 'display:inline-block;text-decoration:none;color:#000' }, 'Leer nota completa »')) : null);
+    } else if (isOf) {
+      pvAdd(h('h2', {}, 'Ofertas'),
+        h('p', {}, 'Acá van las ofertas que encuentro, muchas sacadas del hilo «Ofertas online Argentina 2.0» de 3DGames.'),
+        h('p', {}, h('a', { href: CONFIG.offersThread, target: '_blank', rel: 'noopener noreferrer', class: 'btn', style: 'display:inline-block;text-decoration:none;color:#000' }, 'Abrir lo último del hilo en 3DGames »')));
+    } else pvAdd(h('div', { class: 'ph' }, News.loading ? 'Descargando noticias...' : 'Seleccioná una noticia para leerla.'));
+    pv.scrollTop = 0;
+
+    feedBtns.style.display = isOf ? 'none' : 'contents';
+    offerBtns.style.display = isOf ? 'contents' : 'none';
+    bRemove.lastChild.textContent = isOf ? 'Quitar oferta' : 'Quitar fuente';
+    bRemove.disabled = isOf ? !(it && it.offer) : (News.filter === 'all' || News.filter === 'sample');
+    st1.textContent = isOf ? `${items.length} oferta(s), ${unreadOf('ofertas')} sin ver` : `${items.length} noticia(s), ${unreadOf(News.filter)} sin leer`;
+    st2.textContent = isOf ? 'Cargadas a mano' : News.loading ? 'Descargando...' : News.sample ? 'Sin conexión (ejemplos)' : Object.keys(News.errors).length ? `${Object.keys(News.errors).length} fuente(s) con error` : 'Conectado';
+    st3.textContent = News.updated ? 'Actualizado ' + fmtTime(News.updated) : '';
+    updateTray();
+  }
+  function select(id) { News.sel = id; markRead([id]); ox.classList.add('detail'); render(); }
+  async function removeFeed() {
+    const f = feeds().find(x => x.id === News.filter); if (!f) return;
+    const r = await msgbox('Quitar fuente', `¿Quitás «${f.name}» de tus fuentes?`, { icon: 'question', buttons: ['Sí', 'No'] });
+    if (r !== 0) return;
+    store.set('feeds', feeds().filter(x => x.id !== f.id));
+    News.items = News.items.filter(i => i.feed !== f.id); News.filter = 'all'; News.sel = null; emit('news');
+  }
+  async function removeOffer() {
+    const it = offerItems().find(i => i.id === News.sel); if (!it) return;
+    const r = await msgbox('Quitar oferta', `¿Quitás «${it.offer.title}» de las ofertas?`, { icon: 'question', buttons: ['Sí', 'No'] });
+    if (r !== 0) return;
+    if (it.offer.source === 'local') store.set('ofertas', store.get('ofertas', []).filter(o => o.id !== it.offerId));
+    else store.set('ofertasHidden', [...new Set([...store.get('ofertasHidden', []), it.offerId])]);
+    News.sel = null; ox.classList.remove('detail'); emit('news');
+  }
+  lv.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault();
+    const items = currentItems(); const i = items.findIndex(x => x.id === News.sel);
+    const n = items[Math.max(0, Math.min(items.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; if (n) { select(n.id); lv.querySelector('tr.sel')?.scrollIntoView({ block: 'nearest' }); }
+  });
+  lv.tabIndex = 0;
+  const on = () => render(); bus.addEventListener('news', on);
+  if (!News.items.length && !News.loading) loadNews();
+  render();
+  const toolbar = h('div', { class: 'toolbar' }, feedBtns, offerBtns, bRemove,
+    h('div', { class: 'sep' }),
+    h('button', { class: 'tb', onclick: () => { markRead(currentItems().map(i => i.id)); emit('news'); } }, icon('check'), h('span', { class: 'lbl' }, 'Marcar todo leído')));
+  return {
+    title: 'Noticias Tech', icon: 'globe', w: 780, h: 500,
+    body: h('div', { class: 'col' }, toolbar, ox),
+    status: h('div', { class: 'status' }, st1, st2, st3),
+    onClose: () => bus.removeEventListener('news', on),
+    onReopen: f => { if (f) { News.filter = f; News.sel = null; ox.classList.remove('detail'); render(); } },
+  };
+};
+
+function addOfferDialog() {
+  if (WM.wins.has('addoffer')) return focusWin('addoffer');
+  const f = {
+    title: h('input', { type: 'text', placeholder: 'ej.: Volante Moza R3', maxlength: 140 }),
+    price: h('input', { type: 'text', placeholder: 'ej.: $ 450.000 en 12 cuotas' }),
+    store: h('input', { type: 'text', placeholder: 'ej.: Carrefour' }),
+    link: h('input', { type: 'url', placeholder: 'https://...' }),
+    via: h('input', { type: 'text', value: '3DGames', placeholder: 'ej.: 3DGames' }),
+    note: h('textarea', { rows: 3, placeholder: 'Detalle, cupón, condiciones...' }),
+  };
+  const err = h('div', { class: 'err' });
+  function submit() {
+    const title = f.title.value.trim(), link = safeUrl(f.link.value.trim());
+    if (!title) { err.textContent = 'Poné al menos qué es la oferta.'; return f.title.focus(); }
+    if (f.link.value.trim() && (!link || link.startsWith('mailto:'))) { err.textContent = 'El link tiene que empezar con http:// o https://'; return f.link.focus(); }
+    const o = { id: slug(title) + '-' + Date.now().toString(36), title, price: f.price.value.trim(), store: f.store.value.trim(), link, via: f.via.value.trim(), note: f.note.value.trim(), date: nowAR() };
+    store.set('ofertas', [...store.get('ofertas', []), o]);
+    closeWin('addoffer', true); openApp('news', 'ofertas'); News.sel = 'of|' + o.id; markRead([News.sel]); emit('news');
+  }
+  createWin('addoffer', { title: 'Agregar oferta', icon: 'tag', w: 420, h: 'auto', dialog: true,
+    body: h('div', {}, h('div', { class: 'form' },
+      h('label', {}, 'Producto:'), f.title, h('label', {}, 'Precio:'), f.price, h('label', {}, 'Tienda:'), f.store,
+      h('label', {}, 'Link:'), f.link, h('label', {}, 'Vista en:'), f.via, h('label', {}, 'Nota:'), f.note, err),
+      h('div', { class: 'btnrow' }, h('button', { class: 'btn', onclick: submit }, 'Aceptar'), h('button', { class: 'btn', onclick: () => closeWin('addoffer') }, 'Cancelar'))) });
+  f.title.focus();
+}
+
+/* =========================================================
+   Mis fotos y videos (Instagram)
+   ========================================================= */
+const igEmbed = u => { const m = String(u).match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/); return m ? `https://www.instagram.com/${m[1]}/${m[2]}/embed/` : ''; };
+APPS.insta = () => {
+  const ig = CONFIG.instagram;
+  const srcs = ig.posts.map(igEmbed).filter(Boolean);
+  const grid = h('div', { class: 'igrid in' }, srcs.map(src => h('iframe', { src, loading: 'lazy', title: 'Publicación de Instagram de @' + ig.user, scrolling: 'no', allowtransparency: 'true' })));
+  if (!srcs.length) grid.append(h('div', { class: 'empty' }, 'Todavía no hay publicaciones cargadas.'));
+  return {
+    title: 'Mis fotos y videos - @' + ig.user, icon: 'camera', w: 760, h: 560,
+    body: h('div', { class: 'col' }, h('div', { class: 'toolbar' },
+      h('a', { class: 'tb', href: ig.url, target: '_blank', rel: 'noopener noreferrer' }, icon('camera'), 'Ver perfil @' + ig.user)), grid),
+    status: h('div', { class: 'status' }, h('div', {}, srcs.length + ' publicaciones'), h('div', {}, 'instagram.com/' + ig.user)),
+  };
+};
+
+function addFeedDialog() {
+  if (WM.wins.has('addfeed')) return focusWin('addfeed');
+  const fName = h('input', { type: 'text', placeholder: 'ej.: Mi blog favorito' });
+  const fUrl = h('input', { type: 'url', placeholder: 'https://sitio.com/feed/' });
+  const err = h('div', { class: 'err' });
+  const ok = h('button', { class: 'btn', onclick: submit }, 'Aceptar');
+  async function submit() {
+    const url = safeUrl(fUrl.value.trim());
+    if (!url || url.startsWith('mailto:')) { err.textContent = 'Poné una URL válida que empiece con http:// o https://'; return fUrl.focus(); }
+    if (feeds().some(f => f.url === url)) { err.textContent = 'Esa fuente ya está agregada.'; return; }
+    let name = fName.value.trim(); if (!name) { try { name = new URL(url).hostname.replace(/^www\./, ''); } catch { name = 'Feed'; } }
+    const f = { id: 'f' + Date.now().toString(36), name, url };
+    err.style.color = '#000'; err.textContent = 'Probando el feed...'; ok.disabled = true;
+    try {
+      const items = await fetchFeed(f);
+      store.set('feeds', [...feeds(), f]);
+      if (News.sample) { News.items = []; News.sample = false; }
+      News.items = [...News.items, ...items].sort((a, b) => b.date - a.date);
+      store.set('seen', [...new Set([...items.map(i => i.id), ...store.get('seen', [])])].slice(0, 1000));
+      News.filter = f.id; closeWin('addfeed', true); emit('news');
+      balloon('Fuente agregada', `«${name}» trajo ${items.length} noticia(s).`, () => openApp('news'));
+    } catch {
+      err.style.color = '#A00'; err.textContent = 'No pude leer ese feed. Fijate que sea una URL RSS/Atom (suele terminar en /feed o .xml).'; ok.disabled = false;
+    }
+  }
+  [fName, fUrl].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); }));
+  createWin('addfeed', { title: 'Agregar fuente RSS', icon: 'rss', w: 400, h: 'auto', dialog: true,
+    body: h('div', {}, h('div', { class: 'form' }, h('label', {}, 'Nombre:'), fName, h('label', {}, 'URL del feed:'), fUrl, err),
+      h('div', { class: 'btnrow' }, ok, h('button', { class: 'btn', onclick: () => closeWin('addfeed') }, 'Cancelar'))) });
+  fUrl.focus();
+}
+
+/* =========================================================
+   Propiedades del Sistema (Sobre mí)
+   ========================================================= */
+APPS.props = (tab = 'general') => {
+  const TABS = [['general', 'General'], ['proyectos', 'Proyectos'], ['habilidades', 'Habilidades'], ['contacto', 'Contacto']];
+  const tabsEl = h('div', { class: 'tabs', role: 'tablist' });
+  const panel = h('div', { class: 'tabpanel', role: 'tabpanel' });
+  const views = {
+    general: () => [
+      h('div', { class: 'gen' }, icon('pc'), h('dl', {},
+        h('dt', {}, 'Sistema:'), h('dd', {}, CONFIG.site), h('dd', {}, 'Edición 2000 Profesional'),
+        h('dt', {}, 'Registrado a:'), h('dd', {}, h('b', {}, CONFIG.name)), h('dd', {}, CONFIG.role),
+        h('dt', {}, 'Ubicación:'), h('dd', {}, CONFIG.location))),
+      h('fieldset', {}, h('legend', {}, 'Sobre mí'), h('p', { style: 'margin:0' }, CONFIG.bio)),
+    ],
+    proyectos: () => [h('fieldset', {}, h('legend', {}, 'En qué ando'),
+      CONFIG.projects.map(p => h('div', { class: 'prj' }, icon(p.icon), h('div', {}, h('b', {}, p.name), p.desc,
+        safeUrl(p.link) ? h('div', {}, h('a', { href: safeUrl(p.link), target: '_blank', rel: 'noopener noreferrer' }, 'Ver proyecto »')) : null))))],
+    habilidades: () => CONFIG.skills.map(s => h('fieldset', {}, h('legend', {}, s.group), h('ul', { style: 'margin:0;padding-left:18px' }, s.items.map(i => h('li', {}, i))))),
+    contacto: () => [h('fieldset', {}, h('legend', {}, 'Dónde encontrarme'),
+      CONFIG.contacts.map(c => { const u = safeUrl(c.url); return h('div', { class: 'ctc' }, icon(c.icon), h('b', {}, c.label + ':'),
+        u ? h('a', { href: u, target: u.startsWith('mailto:') ? null : '_blank', rel: 'noopener noreferrer' }, u.replace(/^mailto:|^https?:\/\/(www\.)?/g, '').replace(/\/$/, '')) : h('span', { class: 'muted' }, '(a completar)')); }))],
+  };
+  function show(t) {
+    tab = views[t] ? t : 'general';
+    tabsEl.replaceChildren(...TABS.map(([id, label]) => h('button', { class: 'tab' + (id === tab ? ' on' : ''), role: 'tab', 'aria-selected': id === tab, onclick: () => show(id) }, label)));
+    panel.replaceChildren(...views[tab]()); panel.scrollTop = 0;
+  }
+  show(tab);
+  return {
+    title: 'Propiedades del Sistema', icon: 'info', w: 440, h: 470, resizable: true,
+    body: h('div', { class: 'col', style: 'padding:4px' }, tabsEl, panel,
+      h('div', { class: 'btnrow' }, h('button', { class: 'btn', onclick: () => closeWin('props') }, 'Aceptar'), h('button', { class: 'btn', onclick: () => closeWin('props') }, 'Cancelar'), h('button', { class: 'btn', disabled: true }, 'Aplicar'))),
+    onReopen: t => t && show(t),
+  };
+};
+
+/* =========================================================
+   Mi PC
+   ========================================================= */
+APPS.mypc = () => {
+  const items = [
+    { id: 'blog', label: 'Mis Blogs', icon: 'folder', open: () => openApp('blog') },
+    { id: 'news', label: 'Noticias Tech', icon: 'globe', open: () => openApp('news', 'all') },
+    { id: 'ofertas', label: 'Ofertas', icon: 'tag', open: () => openApp('news', 'ofertas') },
+    { id: 'insta', label: 'Mis fotos y videos', icon: 'camera', open: () => openApp('insta') },
+    { id: 'prj', label: 'Proyectos', icon: 'folder', open: () => openApp('props', 'proyectos') },
+    { id: 'props', label: 'Propiedades del Sistema', icon: 'info', open: () => openApp('props', 'general') },
+    { id: 'contact', label: 'Contacto', icon: 'mail', open: () => openApp('props', 'contacto') },
+    { id: 'trash', label: 'Papelera de reciclaje', icon: 'trash', open: () => openApp('trash') },
+  ];
+  const folder = h('div', { class: 'folder in', role: 'list' });
+  iconGrid(folder, items);
+  return {
+    title: 'Mi PC', icon: 'pc', w: 500, h: 340,
+    body: h('div', { class: 'col' }, h('div', { class: 'addr' }, 'Dirección', h('div', { class: 'in' }, icon('pc'), 'Mi PC')), folder),
+    status: h('div', { class: 'status' }, h('div', {}, items.length + ' objetos'), h('div', {}, CONFIG.site)),
+  };
+};
+
+/* =========================================================
+   Arranque
+   ========================================================= */
+const mq = matchMedia('(max-width: 768px)');
+const applyMobile = () => document.body.classList.toggle('m', mq.matches);
+applyMobile(); mq.addEventListener('change', applyMobile);
+addEventListener('resize', () => {
+  if (isMobile()) return;
+  for (const w of WM.wins.values()) {
+    const r = w.el.getBoundingClientRect();
+    if (r.left > innerWidth - 80) w.el.style.left = Math.max(0, innerWidth - r.width) + 'px';
+    if (r.top > desk.clientHeight - 30) w.el.style.top = Math.max(0, desk.clientHeight - r.height) + 'px';
+  }
+});
+
+(async () => {
+  await Promise.all([loadBasePosts(), loadBaseOffers()]);
+  refreshTrashIcon();
+  if (!isMobile()) openApp('blog');
+  setTimeout(() => loadNews(), 1200);
+  setInterval(() => loadNews(), 15 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
